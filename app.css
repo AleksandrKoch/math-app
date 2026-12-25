@@ -1,0 +1,46 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: #eef2f5; overflow: hidden; overscroll-behavior: none;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; font-family: "Avenir Next", "Segoe UI", sans-serif; }
+[hidden] { display: none !important; }
+button { border: 0; padding: 0; background: #fff; color: #44525f; border-radius: 20px; width: 68px; height: 68px;
+  display: grid; place-items: center; touch-action: manipulation; cursor: pointer; }
+button:active { background: #dbe7f3; }
+button svg { width: 42px; height: 42px; pointer-events: none; }
+
+/* contents */
+#home { height: 100%; overflow-y: auto; padding: max(24px, env(safe-area-inset-top)) 24px 24px;
+  display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); align-content: safe center; max-width: 1120px; margin: auto; }
+.card { width: 100%; height: auto; background: #fff; border-radius: 24px; padding: 10px 10px 36px; position: relative; display: block; }
+.card svg { width: 100%; height: auto; display: block; }
+.card b { position: absolute; left: 16px; bottom: 6px; font-size: 22px; color: #8795a1; font-weight: 600; }
+.card .star { position: absolute; right: 14px; top: 12px; width: 44px; height: 44px; }
+
+/* worksheet: the tools are always on the left, the steps always on the right */
+#page { height: 100%; display: grid; grid-template-columns: 88px minmax(0, 1fr) 88px;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+nav { display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 12px 0; }
+#sheet { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 8px 0; }
+#stage { flex: 1; min-height: 0; }
+/* The task text always keeps its place, so the sheet does not move when it is shown. */
+#task { flex: none; height: 46px; margin: 0 0 8px; padding: 0 16px; background: #fff; border-radius: 16px; font-size: 18px; line-height: 1.25; color: #44525f;
+  display: flex; align-items: center; justify-content: center; text-align: center; visibility: hidden; }
+#task.show { visibility: visible; }
+#bTask.on { background: #cfe0f2; }
+#stage svg { width: 100%; height: 100%; touch-action: none; }
+#bHint { width: 84px; height: 122px; border-radius: 18px; background: #ffe9b8; color: #222; }
+#bHint svg { width: 74px; height: 108px; }
+#bHint.on { background: #ffc94d; }
+#dots { display: flex; flex-direction: column; gap: 12px; }
+#dots i { width: 16px; height: 16px; border-radius: 50%; background: #cfd8e0; }
+#dots i.done { background: #58b368; }
+#dots i.cur { outline: 4px solid #7fb2e5; outline-offset: 2px; }
+#bNext { height: 80px; width: 76px; opacity: .45; }
+#bNext.ready { opacity: 1; background: #58b368; color: #fff; animation: ready 1.8s ease-in-out 4; }
+@keyframes ready { 50% { transform: scale(1.1); } }
+
+@media (orientation: portrait) {
+  #page { grid-template-columns: none; grid-template-rows: 138px minmax(0, 1fr) 96px; }
+  nav, #dots { flex-direction: row; }
+  nav { padding: 0 16px; }
+  #task { height: 62px; }
+}
